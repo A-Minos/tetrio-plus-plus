@@ -8,7 +8,7 @@ const manifest = JSON.parse(fs.readFileSync(
 // "firefox settings that firefox will complain about if you add your own entry"
 manifest.browser_specific_settings.desktop_client = {
   // SHA1 hash of the uninstall app.asar
-  "vanilla_hash": "107B7E52DA1AE5E1D391F6C6FB1133C45961458A",
+  "vanilla_hash": "2A9E7F8EE3E150339673E6718247B9B058D4F1C8",
   "show_uninstaller_button": true,
   "scripts": [
     "source/shared/migrate.js",
