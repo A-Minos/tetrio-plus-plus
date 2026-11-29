@@ -27,6 +27,14 @@ async function sanitizeAndLoadTPSE(data, storage, options = {}) {
             return 'success';
         }
     }
+  
+  function parseString(key, regex) {
+    return async value => {
+      if (!regex.test(value)) return `ERROR: invalid value`;
+      await storage.set({ [key]: value });
+      return 'success';
+    }
+  }
 
     function electronOnly(callback) {
         return async value => {
@@ -86,10 +94,10 @@ async function sanitizeAndLoadTPSE(data, storage, options = {}) {
         bypassBootstrapper: parseBoolean('bypassBootstrapper'),
         enableCustomMaps: parseBoolean('enableCustomMaps'),
         disableSuppressExitPrompt: electronOnly(parseBoolean('disableSuppressExitPrompt')),
-        advancedSkinLoading: parseBoolean('advancedSkinLoading'),
+        blockTitleChanges: electronOnly(parseBoolean('blockTitleChanges')),advancedSkinLoading: parseBoolean('advancedSkinLoading'),
         forceNearestScaling: parseBoolean('forceNearestScaling'),
         windowTitleStatus: electronOnly(parseBoolean('windowTitleStatus')),
-        musicGraphBackground: parseBoolean('musicGraphBackground'),
+        musicGraphBackground: parseBoolean('musicGraphBackground'),musicGraphVolumeSlider: parseString('musicGraphVolumeSlider', /^(music|sfx|ignored)$/),
 
         board: parseFile('board', /^image\/.+$/),
         queue: parseFile('queue', /^image\/.+$/),
