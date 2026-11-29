@@ -157,7 +157,9 @@ async function createTetrioPlusWindow() {
     if (storeGet('blockTitleChanges')) {
       event.preventDefault();
     }
-  })mainWin.webContents.on('did-finish-load', () => {
+  })
+
+    mainWin.webContents.on('did-finish-load', () => {
         if (tpWindow && tpWindow.webContents)
             tpWindow.webContents.send('client-navigated', mainWin.getURL())
     });
